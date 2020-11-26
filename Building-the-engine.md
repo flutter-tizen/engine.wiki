@@ -75,7 +75,7 @@ If the build was successful, the compiled engine (`libflutter_linux_tizen.so`) c
 
 ## Using a local engine with the `flutter-tizen` tool
 
-Although `flutter-tizen` has built-in global options (`--local-engine` and `--local-engine-src-path`), they shouldn't work as expected. Instead, you can manually drop the compiled engine binary into the tool installation directory. For example if your engine was built for `tizen-arm-release`,
+Although `flutter-tizen` has built-in global options `--local-engine` and `--local-engine-src-path`, they may not work as expected. Instead, you can manually drop the compiled engine binary into the tool installation directory. For example if your engine was built for `tizen-arm-release`,
 
 ```bash
 cp [buildroot]/src/out/linux_release_arm/libflutter_linux_tizen.so [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release/libflutter.so
