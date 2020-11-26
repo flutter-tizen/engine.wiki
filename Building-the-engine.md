@@ -1,0 +1,64 @@
+You don't typically need your own Flutter engine built from source. The pre-built [engine](https://github.com/flutter-tizen/engine/releases) binaries are automatically downloaded when you're using the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool.
+
+## Setting up the development environment
+
+- Follow steps 1-7 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
+  - In step 4, use `"git@github.com:flutter-tizen/engine.git"` as the value of `"url"`.
+  - If you're on Ubuntu 20.04, skip step 7 and run `sudo apt install pkg-config libfreetype6-dev`.
+- Make sure the current HEAD of the engine repo (`src/flutter`) is set to the latest default branch. You should run `gclient sync` every time you switch HEAD.
+- `cd src/third_party/tizen_tools` and follow the instructions in [tizen_tools](https://github.com/flutter-tizen/tizen_tools) to set up toolchains.
+- Modify `src/build/config/compiler/BUILD.gn` file as follows.<p>
+  ```patch
+  @@ -692,7 +692,6 @@ if (is_win) {
+      ]
+      if (!is_fuchsia) {
+        default_warning_flags += [
+  -        "-Wno-non-c-typedef-for-linkage",
+          "-Wno-deprecated-copy",
+          "-Wno-range-loop-construct",
+        ]
+  ```
+
+## Compiling the engine
+
+`cd src` and run the following commands.
+
+- To build for `tizen-arm-release`,<p>
+  ```bash
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm \
+  --target-toolchain `pwd`/third_party/tizen_tools/toolchains \
+  --target-sysroot `pwd`/third_party/tizen_tools/sysroot/arm \
+  --target-triple armv7l-tizen-linux-gnueabi \
+  --runtime-mode release \
+  --embedder-for-target \
+  --build-tizen-shell
+  ninja -C out/linux_release_arm
+  ```
+- To build for `tizen-x86-debug` (the release mode is not available for x86),<p>
+  ```bash
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu x86 \
+  --target-toolchain `pwd`/third_party/tizen_tools/toolchains \
+  --target-sysroot `pwd`/third_party/tizen_tools/sysroot/x86 \
+  --target-triple i586-tizen-linux-gnueabi \
+  --runtime-mode debug \
+  --embedder-for-target \
+  --build-tizen-shell
+  ninja -C out/linux_debug_x86
+  ```
+- To build for `tizen-arm64-release`,<p>
+  ```bash
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm64 \
+  --target-toolchain `pwd`/third_party/tizen_tools/toolchains \
+  --target-sysroot `pwd`/third_party/tizen_tools/sysroot/arm64 \
+  --target-triple aarch64-tizen-linux-gnu \
+  --runtime-mode release \
+  --embedder-for-target \
+  --build-tizen-shell
+  ninja -C out/linux_release_arm64
+  ```
