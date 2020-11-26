@@ -7,7 +7,8 @@ You don't typically need your own Flutter engine built from source. The pre-buil
   - If you're on Ubuntu 20.04, skip step 7 and run `sudo apt install pkg-config libfreetype6-dev`.
 - Make sure the current HEAD of the engine repo (`src/flutter`) is set to the latest default branch. You should run `gclient sync` every time you switch HEAD.
 - `cd src/third_party/tizen_tools` and follow the instructions in [tizen_tools](https://github.com/flutter-tizen/tizen_tools) to set up toolchains.
-- Modify `src/build/config/compiler/BUILD.gn` file as follows.<p>
+- Modify `src/build/config/compiler/BUILD.gn` file as follows.
+
   ```patch
   @@ -692,7 +692,6 @@ if (is_win) {
       ]
@@ -62,3 +63,11 @@ You don't typically need your own Flutter engine built from source. The pre-buil
   --build-tizen-shell
   ninja -C out/linux_release_arm64
   ```
+
+If the build tool complains about missing _freetype2_ dependency, install _pkg-config_ (`sudo apt install pkg-config`) and set the environment variable as follows:
+
+```bash
+export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
+```
+
+If the build was successful, the compiled engine (`libflutter_linux_tizen.so`) can be found in `out/linux_[mode]_[arch]`.
