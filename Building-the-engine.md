@@ -3,6 +3,7 @@ You don't typically need your own Flutter engine built from source. The pre-buil
 ## Setting up the development environment
 
 - Follow steps 1-7 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
+  - If you're on Ubuntu 20.04, install _python2_ by running `sudo apt install python`.
   - In step 4, use `"git@github.com:flutter-tizen/engine.git"` as the value of `"url"`.
   - If you're on Ubuntu 20.04, skip step 7 and run `sudo apt install pkg-config libfreetype6-dev`.
 - Make sure the current HEAD of the engine repo (`src/flutter`) is set to the latest default branch. You should run `gclient sync` every time you switch HEAD.
