@@ -1,4 +1,4 @@
-You don't typically need to build a Flutter engine locally from source. The pre-built [engine](https://github.com/flutter-tizen/engine/releases) binaries are automatically downloaded when you're using the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool.
+You don't typically need to build a Flutter engine locally from source. The pre-built [engine binaries](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when you're using the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool.
 
 ## Setting up the development environment
 
@@ -73,10 +73,11 @@ export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
 
 If the build was successful, the compiled engine (`libflutter_linux_tizen.so`) can be found in `out/linux_[mode]_[arch]`.
 
-## Using a local engine with the `flutter-tizen` tool
+## Using local engines with the flutter-tizen tool
 
-Although `flutter-tizen` has built-in global options `--local-engine` and `--local-engine-src-path`, they may not work as expected. Instead, you can manually drop the compiled engine binary into the tool installation directory. For example if your engine was built for `tizen-arm-release`,
+Although `flutter-tizen` has built-in global options `--local-engine` and `--local-engine-src-path`, you cannot use them. Instead, you may drop the compiled binary into the tool installation directory directly. For example if your engine was built for `tizen-arm-release`, run this copy command:
 
 ```bash
-cp [buildroot]/src/out/linux_release_arm/libflutter_linux_tizen.so [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release/libflutter.so
+cp [buildroot]/src/out/linux_release_arm/libflutter_linux_tizen.so \
+  [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release/libflutter.so
 ```
