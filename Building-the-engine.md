@@ -2,11 +2,22 @@ You don't typically need to build a Flutter engine locally from source. The pre-
 
 ## Setting up the development environment
 
-- Follow steps 1-7 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
-  - If you're on Ubuntu 20.04, install _python2_ by running `sudo apt install python`.
+- Follow steps 2-5 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
+  - If you're on Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
   - In step 4, use `"git@github.com:flutter-tizen/engine.git"` as the value of `"url"`.
-  - If you're on Ubuntu 20.04, skip step 7 and run `sudo apt install pkg-config libfreetype6-dev`.
-- Make sure the current HEAD of the engine repo (`src/flutter`) is set to the latest default branch. You should run `gclient sync` every time you switch HEAD.
+- Run `sudo apt install pkg-config libfreetype6-dev` to install required packages.
+- Set HEAD of the engine repo (`src/flutter`) to [`origin`](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-1.22-candidate.12-tizen`,
+
+  ```bash
+  cd src/flutter
+  git fetch origin
+  git checkout origin/flutter-1.22-candidate.12-tizen
+  cd ..
+  gclient sync -D
+  ```
+
+  You should run `gclient sync` every time you switch HEAD.
+
 - `cd src/third_party/tizen_tools` and follow the instructions in [tizen_tools](https://github.com/flutter-tizen/tizen_tools) to set up toolchains.
 - Modify `src/build/config/compiler/BUILD.gn` file as follows.
 
@@ -38,7 +49,7 @@ You don't typically need to build a Flutter engine locally from source. The pre-
   --build-tizen-shell
   ninja -C out/linux_release_arm
   ```
-- To build for `tizen-x86-debug` (the release mode is not available for x86),<p>
+- To build for `tizen-x86-debug`, (the release mode is not supported for x86)<p>
   ```bash
   flutter/tools/gn \
   --target-os linux \
@@ -51,7 +62,7 @@ You don't typically need to build a Flutter engine locally from source. The pre-
   --build-tizen-shell
   ninja -C out/linux_debug_x86
   ```
-- To build for `tizen-arm64-release`,<p>
+- To build for `tizen-arm64-release`, (warning: currently the arm64 build is broken)<p>
   ```bash
   flutter/tools/gn \
   --target-os linux \
