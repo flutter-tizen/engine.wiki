@@ -4,7 +4,7 @@ You don't typically need to build a Flutter engine locally from source. The pre-
 
 - Follow steps 2-5 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
   - If you're on Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
-  - In step 4, use `"git@github.com:flutter-tizen/engine.git"` as the value of `"url"`.
+  - In step 4, use `"https://github.com/flutter-tizen/engine.git"` as the value of `"url"`.
 - Run `sudo apt install pkg-config libfreetype6-dev` to install required packages.
 - Set HEAD of the engine repo (`src/flutter`) to [`origin`](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-1.22-candidate.12-tizen`,
 
@@ -76,7 +76,7 @@ You don't typically need to build a Flutter engine locally from source. The pre-
   ninja -C out/linux_release_arm64
   ```
 
-If the build tool complains about missing _freetype2_ dependency, install _pkg-config_ (`sudo apt install pkg-config`) and set the environment variable as follows:
+If the build tool complains about missing _freetype2_ dependency, install _pkg-config_ and set the environment variable as follows:
 
 ```bash
 export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
@@ -86,9 +86,9 @@ If the build was successful, the compiled engine (`libflutter_linux_tizen.so`) c
 
 ## Using local engines with the flutter-tizen tool
 
-Although `flutter-tizen` has built-in global options `--local-engine` and `--local-engine-src-path`, you cannot use them. Instead, you may drop the compiled binary into the tool installation directory directly. For example if your engine was built for `tizen-arm-release`, run this copy command:
+To test the engine (`libflutter_linux_tizen.so`) you just built, copy the binary into [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen)'s cached artifacts directory (do not use the `--local-engine` option). For example if your engine was built for `tizen-arm-release`, you can use this command:
 
 ```bash
-cp [buildroot]/src/out/linux_release_arm/libflutter_linux_tizen.so \
-  [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release/libflutter.so
+cp out/linux_release_arm/libflutter_linux_tizen.so \
+   [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release/libflutter.so
 ```
