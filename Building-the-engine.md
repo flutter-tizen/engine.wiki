@@ -80,13 +80,12 @@ If the build tool complains about missing _freetype2_ dependency, install _pkg-c
 export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
 ```
 
-If the build was successful, the compiled engine binary (`libflutter_linux_tizen.so`) should be generated in `out/linux_[mode]_[arch]`.
+If successful, the compiled engine binary (`libflutter_tizen.so`) should be generated in `out/linux_[mode]_[arch]`.
 
 ## Using local engines with the flutter-tizen tool
 
 To test the engine you just built, copy the engine binary into the tool's cached artifacts directory (do not use the `--local-engine` option). For example if your engine was built for `tizen-arm-release`, you can use this command:
 
 ```bash
-cp out/linux_release_arm/libflutter_linux_tizen.so \
-   [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release/libflutter.so
+cp out/linux_release_arm/libflutter_tizen.so [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release
 ```
