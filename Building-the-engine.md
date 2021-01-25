@@ -55,6 +55,7 @@ Run the following commands in `src` directory.
   --target-triple armv7l-tizen-linux-gnueabi \
   --runtime-mode release \
   --embedder-for-target \
+  --disable-desktop-embeddings \
   --build-tizen-shell
   ninja -C out/linux_release_arm
   ```
@@ -70,6 +71,7 @@ Run the following commands in `src` directory.
   --target-triple i586-tizen-linux-gnueabi \
   --runtime-mode debug \
   --embedder-for-target \
+  --disable-desktop-embeddings \
   --build-tizen-shell
   ninja -C out/linux_debug_x86
   ```
