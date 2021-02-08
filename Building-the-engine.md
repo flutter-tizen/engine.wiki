@@ -54,6 +54,7 @@ Run the following commands in `src` directory.
   --target-sysroot `pwd`/tizen_tools/sysroot/arm \
   --target-triple armv7l-tizen-linux-gnueabi \
   --runtime-mode release \
+  --enable-fontconfig \
   --embedder-for-target \
   --disable-desktop-embeddings \
   --build-tizen-shell
@@ -70,6 +71,7 @@ Run the following commands in `src` directory.
   --target-sysroot `pwd`/tizen_tools/sysroot/x86 \
   --target-triple i586-tizen-linux-gnueabi \
   --runtime-mode debug \
+  --enable-fontconfig \
   --embedder-for-target \
   --disable-desktop-embeddings \
   --build-tizen-shell
@@ -82,12 +84,12 @@ If the build tool complains about missing _freetype2_ dependency, install _pkg-c
 export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
 ```
 
-If successful, the compiled engine binary (`libflutter_tizen.so`) should be generated in `out/linux_[mode]_[arch]`.
+If successful, the compiled binaries (`libflutter_engine.so`/`libflutter_tizen.so`) should be generated in `out/linux_[mode]_[arch]`.
 
 ## Using local engines with the flutter-tizen tool
 
-To test the engine you just built, copy the engine binary into the tool's cached artifacts directory (do not use the `--local-engine` option). For example if your engine was built for `tizen-arm-release`, you can use this command:
+To test the engine you just built, copy the binaries into the tool's cached artifacts directory (do not use the `--local-engine` option). For example, if your engine was built for `tizen-arm-release`, you can use this command:
 
 ```bash
-cp out/linux_release_arm/libflutter_tizen.so [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release
+cp out/linux_release_arm/libflutter_*.so [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release
 ```
