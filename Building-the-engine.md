@@ -3,20 +3,20 @@ You don't typically need to build a Flutter engine locally from source. The pre-
 ## Setting up the development environment
 
 - Follow steps 2-5 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
-  - If you're on Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
+  - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
   - In step 4, use `"https://github.com/flutter-tizen/engine.git"` as the value of `"url"`.
 - Run `sudo apt install pkg-config libfreetype6-dev` to install required packages.
-- Set HEAD of the engine repo (`src/flutter`) to [`origin`](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-1.22.6-tizen`,
+- Set HEAD of the engine repo (`src/flutter`) to [`origin`](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.0.2-tizen`,
 
   ```sh
   cd src/flutter
   git fetch origin
-  git checkout origin/flutter-1.22.6-tizen
+  git checkout origin/flutter-2.0.2-tizen
   cd ..
   gclient sync -D
   ```
 
-  You should run `gclient sync` every time you switch HEAD.
+  Make sure to run `gclient sync` every time you switch HEAD.
 
 - Install [tizen_tools](https://github.com/flutter-tizen/tizen_tools) in `src` directory.
 
@@ -25,12 +25,19 @@ You don't typically need to build a Flutter engine locally from source. The pre-
   cd tizen_tools
   ```
 
-  Then, follow the instructions in [README](https://github.com/flutter-tizen/tizen_tools) to set up toolchains.
+  Then, follow the instructions in [README](https://github.com/flutter-tizen/tizen_tools) to set up the toolchain.
 
-- Remove the `-Wno-non-c-typedef-for-linkage` flag from `build/config/compiler/BUILD.gn` file.
+- Disable unsupported build flags in the config file.
 
   ```patch
-  @@ -692,7 +692,6 @@ if (is_win) {
+  --- a/build/config/compiler/BUILD.gn
+  +++ b/build/config/compiler/BUILD.gn
+  @@ -683,12 +683,9 @@ if (is_win) {
+      default_warning_flags += [
+        "-Wno-implicit-int-float-conversion",
+        "-Wno-c99-designator",
+  -      # Needed for compiling Skia with clang-12
+  -      "-Wno-psabi",
       ]
       if (!is_fuchsia) {
         default_warning_flags += [
