@@ -6,12 +6,12 @@ You don't typically need to build a Flutter engine locally from source. The pre-
   - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
   - In step 4, use `"https://github.com/flutter-tizen/engine.git"` as the value of `"url"`.
 - Run `sudo apt install pkg-config libfreetype6-dev` to install required packages.
-- Set HEAD of the engine repo (`src/flutter`) to [`origin`](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.0.2-tizen`,
+- Set HEAD of the engine repo (`src/flutter`) to [`origin`](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.0.1-tizen`,
 
   ```sh
   cd src/flutter
   git fetch origin
-  git checkout origin/flutter-2.0.2-tizen
+  git checkout flutter-2.0.1-tizen
   cd ..
   gclient sync -D
   ```
