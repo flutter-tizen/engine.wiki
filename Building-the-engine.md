@@ -57,6 +57,7 @@ Run the following commands in `src` directory.
   flutter/tools/gn \
   --target-os linux \
   --linux-cpu arm \
+  --no-goma \
   --target-toolchain `pwd`/tizen_tools/toolchains \
   --target-sysroot `pwd`/tizen_tools/sysroot/arm \
   --target-triple armv7l-tizen-linux-gnueabi \
@@ -74,6 +75,7 @@ Run the following commands in `src` directory.
   flutter/tools/gn \
   --target-os linux \
   --linux-cpu x86 \
+  --no-goma \
   --target-toolchain `pwd`/tizen_tools/toolchains \
   --target-sysroot `pwd`/tizen_tools/sysroot/x86 \
   --target-triple i586-tizen-linux-gnueabi \
