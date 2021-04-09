@@ -75,11 +75,14 @@ Run the following commands in `src` directory.
   flutter/tools/gn \
   --target-os linux \
   --linux-cpu arm64 \
-  --target-toolchain `pwd`/third_party/tizen_tools/toolchains \
-  --target-sysroot `pwd`/third_party/tizen_tools/sysroot/arm64 \
+  --no-goma \
+  --target-toolchain `pwd`/tizen_tools/toolchains \
+  --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
   --target-triple aarch64-tizen-linux-gnu \
   --runtime-mode release \
+  --enable-fontconfig \
   --embedder-for-target \
+  --disable-desktop-embeddings \
   --build-tizen-shell
   ninja -C out/linux_release_arm64
   ```
