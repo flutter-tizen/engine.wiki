@@ -51,7 +51,7 @@ You don't typically need to build a Flutter engine locally from source. The pre-
 
 Run the following commands in `src` directory.
 
-- To build for **tizen-arm-release** (32-bit),
+- To build for **tizen-arm-release** (armel),
 
   ```sh
   flutter/tools/gn \
@@ -69,7 +69,7 @@ Run the following commands in `src` directory.
   ninja -C out/linux_release_arm
   ```
 
-- To build for **tizen-arm64-release** (64-bit),
+- To build for **tizen-aarch64-release** (arm64),
 
   ```sh
   flutter/tools/gn \
