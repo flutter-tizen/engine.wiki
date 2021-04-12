@@ -1,5 +1,7 @@
 You don't typically need to build a Flutter engine locally from source. The pre-built [engine binaries](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when you're using the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool.
 
+The Tizen embedder implementation can be found in `//shell/platform/tizen`. For basic information on custom platform embedders, see [Platform embedding](https://flutter.dev/docs/resources/architectural-overview#platform-embedding).
+
 ## Setting up the development environment
 
 - Follow steps 2-5 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
