@@ -71,7 +71,7 @@ Run the following commands in `src` directory.
   ninja -C out/linux_release_arm
   ```
 
-- To build for **tizen-aarch64-release** (arm64),
+- To build for **tizen-arm64-release** (aarch64),
 
   ```sh
   flutter/tools/gn \
@@ -117,7 +117,7 @@ If successful, the compiled binaries (`libflutter_engine.so`/`libflutter_tizen.s
 
 ## Using local engines with the flutter-tizen tool
 
-To test the engine you just built, copy the binaries into the tool's cached artifacts directory (do not use the `--local-engine` option). For example, if your engine was built for `tizen-arm-release`, you can use this command:
+To test the engine you've just built, you can copy the binaries into the tool's cache directory (do not use the `--local-engine` option). For example, if your engine has been built for `tizen-arm-release`, you can use this command:
 
 ```bash
 cp out/linux_release_arm/libflutter_*.so [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release
