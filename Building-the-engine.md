@@ -64,7 +64,6 @@ Run the following commands in `src` directory.
   --target-sysroot `pwd`/tizen_tools/sysroot/arm \
   --target-triple armv7l-tizen-linux-gnueabi \
   --runtime-mode release \
-  --enable-fontconfig \
   --embedder-for-target \
   --disable-desktop-embeddings \
   --build-tizen-shell
@@ -82,7 +81,6 @@ Run the following commands in `src` directory.
   --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
   --target-triple aarch64-tizen-linux-gnu \
   --runtime-mode release \
-  --enable-fontconfig \
   --embedder-for-target \
   --disable-desktop-embeddings \
   --build-tizen-shell
@@ -100,7 +98,6 @@ Run the following commands in `src` directory.
   --target-sysroot `pwd`/tizen_tools/sysroot/x86 \
   --target-triple i586-tizen-linux-gnueabi \
   --runtime-mode debug \
-  --enable-fontconfig \
   --embedder-for-target \
   --disable-desktop-embeddings \
   --build-tizen-shell
