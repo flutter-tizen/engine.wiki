@@ -7,7 +7,7 @@ The Tizen embedder implementation can be found in `//shell/platform/tizen`. For 
 - Follow steps 2-5 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
   - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
   - In step 4, use `"https://github.com/flutter-tizen/engine.git"` as the value of `"url"`.
-  - If you encounter any issue during `gclient sync`, follow the instructions in [this comment](https://github.com/flutter-tizen/engine/issues/68#issuecomment-8237972260).
+  - If you encounter any issue during `gclient sync`, follow the instructions in [this comment](https://github.com/flutter-tizen/engine/issues/68#issuecomment-823797226).
 - Run `sudo apt install pkg-config libfreetype6-dev` to install required packages.
 - Set HEAD of the engine repo (`src/flutter`) to [`origin`](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.0.1-tizen`,
 
